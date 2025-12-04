@@ -172,11 +172,62 @@
             font-size: 1.1rem;
             color: #cbd5e1;
             line-height: 1.8;
+            margin-bottom: 1.5rem;
         }
 
         .highlight {
             color: var(--secondary-color);
             font-weight: 600;
+        }
+
+        /* ===== Stats Section ===== */
+        .stats-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.9);
+            border-color: var(--primary-color);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.95rem;
         }
 
         /* ===== Visualization Grid ===== */
@@ -320,6 +371,10 @@
             .visualization-grid {
                 grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
@@ -335,11 +390,16 @@
                 grid-template-columns: 1fr;
             }
             
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
             .content-container {
                 gap: 2rem;
             }
             
             .overview-section,
+            .stats-section,
             .visualizations-section {
                 padding: 2rem;
             }
@@ -376,6 +436,10 @@
                 padding: 0.8rem 1.5rem;
                 font-size: 0.95rem;
             }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ===== Animation ===== */
@@ -392,12 +456,14 @@
 
         .main-header,
         .overview-section,
+        .stats-section,
         .visualizations-section,
         .main-footer {
             animation: fadeIn 0.8s ease-out forwards;
         }
 
-        .viz-card {
+        .viz-card,
+        .stat-card {
             animation: fadeIn 0.6s ease-out forwards;
             animation-delay: calc(var(--order) * 0.1s);
         }
@@ -411,8 +477,8 @@
 <body>
     <!-- Header Section -->
     <header class="main-header">
-        <h1><i class="fas fa-chart-line"></i> Crypto Market Visualizations</h1>
-        <p class="subtitle">Advanced analytics dashboard providing deep insights into cryptocurrency market trends, trading behaviors, and market dynamics through interactive visualizations.</p>
+        <h1><i class="fas fa-chart-network"></i> Crypto Market Visualizations</h1>
+        <p class="subtitle">Advanced analytics dashboard providing deep insights into cryptocurrency market trends, trading behaviors, and market dynamics through 10 interactive visualizations.</p>
         
         <!-- Dashboard Button -->
         <div class="dashboard-button-container">
@@ -430,15 +496,54 @@
             <p class="overview-text">
                 Welcome to the <span class="highlight">Crypto Market Visualizations Dashboard</span>, a comprehensive platform designed for in-depth analysis of cryptocurrency market dynamics. 
                 Our interactive visualizations provide actionable insights into <span class="highlight">market volume</span>, <span class="highlight">capitalization trends</span>, 
-                <span class="highlight">trading patterns</span>, and <span class="highlight">price behaviors</span>. This tool is built for traders, analysts, and enthusiasts 
-                seeking data-driven understanding of the volatile crypto market landscape.
+                <span class="highlight">trading patterns</span>, <span class="highlight">price behaviors</span>, and <span class="highlight">supply dynamics</span>. 
+                This tool is built for traders, analysts, and enthusiasts seeking data-driven understanding of the volatile crypto market landscape.
             </p>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Project Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card" style="--order: 1">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="stat-value">10</div>
+                    <div class="stat-label">Visualizations</div>
+                </div>
+                
+                <div class="stat-card" style="--order: 2">
+                    <div class="stat-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-value">200+</div>
+                    <div class="stat-label">Cryptocurrencies</div>
+                </div>
+                
+                <div class="stat-card" style="--order: 3">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-value">2013-2025</div>
+                    <div class="stat-label">Time Period</div>
+                </div>
+                
+                <div class="stat-card" style="--order: 4">
+                    <div class="stat-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="stat-value">15K+</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+            </div>
         </section>
 
         <!-- Visualizations Grid Section -->
         <section class="visualizations-section">
             <h2 class="grid-title"><i class="fas fa-chart-bar"></i> Interactive Visualizations</h2>
             <div class="visualization-grid">
+                <!-- Original 6 Visualizations -->
                 <!-- Card 1 -->
                 <div class="viz-card" style="--order: 1">
                     <div class="viz-icon">
@@ -510,6 +615,56 @@
                         <i class="fas fa-external-link-alt"></i> Explore
                     </a>
                 </div>
+
+                <!-- New Visualizations (7-10) -->
+                <!-- Card 7: Market Cap Distribution -->
+                <div class="viz-card" style="--order: 7">
+                    <div class="viz-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Market Cap Distribution</h3>
+                    <p>Pie chart analysis of cryptocurrency market share and concentration</p>
+                    <a href="Market Cap Distribution.html" class="viz-btn">
+                        <i class="fas fa-external-link-alt"></i> Explore
+                    </a>
+                </div>
+
+                <!-- Card 8: High-Low Price Chart -->
+                <div class="viz-card" style="--order: 8">
+                    <div class="viz-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>High-Low Price Analysis</h3>
+                    <p>Visualization of daily price ranges and volatility patterns</p>
+                    <a href="High–Low Chart.html" class="viz-btn">
+                        <i class="fas fa-external-link-alt"></i> Explore
+                    </a>
+                </div>
+
+                <!-- Card 9: Bubble Chart -->
+                <div class="viz-card" style="--order: 9">
+                    <div class="viz-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Supply Bubble Chart</h3>
+                    <p>Bubble chart analysis of cryptocurrency circulating supply</p>
+                    <a href="Bubble Chart for Circulating Supply.html" class="viz-btn">
+                        <i class="fas fa-external-link-alt"></i> Explore
+                    </a>
+                </div>
+
+                <!-- Card 10: Multi-Series Line Chart -->
+                <div class="viz-card" style="--order: 10">
+                    <div class="viz-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Multi-Series Price Chart</h3>
+                    <p>Comparative analysis of multiple cryptocurrency price movements</p>
+                    <a href="Multi-Series Line Chart for Tracking Crypto Price.html" class="viz-btn">
+                        <i class="fas fa-external-link-alt"></i> Explore
+                    </a>
+                </div>
+
             </div>
         </section>
     </main>
@@ -541,6 +696,14 @@
                         behavior: 'smooth'
                     });
                 }
+            });
+        });
+
+        // Update stats on page load for visual effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                card.style.animationDelay = `${(index + 1) * 0.2}s`;
             });
         });
     </script>
