@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Market Analytics | Executive Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary-color: #3a6ff8;
+            --secondary-color: #10b981;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --header-bg: rgba(15, 23, 42, 0.9);
+            --hover-color: #2563eb;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+            --viz-1: #3a6ff8;
+            --viz-2: #10b981;
+            --viz-3: #f59e0b;
+            --viz-4: #8b5cf6;
+            --viz-5: #ef4444;
+            --viz-6: #ec4899;
+        }
+
+        /* ===== Reset & Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Background overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/crypto-background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* ===== Header ===== */
+        .main-header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--viz-1), 
+                var(--viz-2), 
+                var(--viz-3), 
+                var(--viz-4), 
+                var(--viz-5), 
+                var(--viz-6));
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, 
+                var(--viz-1), 
+                var(--viz-2), 
+                var(--viz-3), 
+                var(--viz-4), 
+                var(--viz-5), 
+                var(--viz-6));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .main-header .subtitle {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== Dashboard Stats ===== */
+        .dashboard-stats {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.95);
+            border-color: var(--primary-color);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .stat-1 .stat-icon {
+            background: linear-gradient(135deg, var(--viz-1), #5b8cff);
+        }
+        .stat-2 .stat-icon {
+            background: linear-gradient(135deg, var(--viz-2), #34d399);
+        }
+        .stat-3 .stat-icon {
+            background: linear-gradient(135deg, var(--viz-3), #fbbf24);
+        }
+        .stat-4 .stat-icon {
+            background: linear-gradient(135deg, var(--viz-4), #a78bfa);
+        }
+
+        .stat-content h3 {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-description {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* ===== Visualization Grid ===== */
+        .viz-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .viz-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viz-card:hover {
+            transform: translateY(-8px);
+            background: rgba(30, 41, 59, 0.95);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .viz-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .viz-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .viz-card:nth-child(1) .viz-icon {
+            background: linear-gradient(135deg, var(--viz-1), #5b8cff);
+        }
+        .viz-card:nth-child(2) .viz-icon {
+            background: linear-gradient(135deg, var(--viz-2), #34d399);
+        }
+        .viz-card:nth-child(3) .viz-icon {
+            background: linear-gradient(135deg, var(--viz-3), #fbbf24);
+        }
+        .viz-card:nth-child(4) .viz-icon {
+            background: linear-gradient(135deg, var(--viz-4), #a78bfa);
+        }
+        .viz-card:nth-child(5) .viz-icon {
+            background: linear-gradient(135deg, var(--viz-5), #f87171);
+        }
+        .viz-card:nth-child(6) .viz-icon {
+            background: linear-gradient(135deg, var(--viz-6), #f472b6);
+        }
+
+        .viz-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            flex: 1;
+        }
+
+        .viz-description {
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .viz-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 6px;
+            border-left: 3px solid;
+        }
+
+        .viz-card:nth-child(1) .metric-item {
+            border-left-color: var(--viz-1);
+        }
+        .viz-card:nth-child(2) .metric-item {
+            border-left-color: var(--viz-2);
+        }
+        .viz-card:nth-child(3) .metric-item {
+            border-left-color: var(--viz-3);
+        }
+        .viz-card:nth-child(4) .metric-item {
+            border-left-color: var(--viz-4);
+        }
+        .viz-card:nth-child(5) .metric-item {
+            border-left-color: var(--viz-5);
+        }
+        .viz-card:nth-child(6) .metric-item {
+            border-left-color: var(--viz-6);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .metric-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .viz-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .viz-btn {
+            flex: 1;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .viz-btn:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .viz-btn.primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .viz-btn.primary:hover {
+            background: var(--hover-color);
+            border-color: var(--hover-color);
+        }
+
+        /* ===== Insights Panel ===== */
+        .insights-panel {
+            max-width: 1400px;
+            margin: 3rem auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .insights-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .insights-header h2 {
+            font-size: 1.8rem;
+            color: #f1f5f9;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .insight-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            border-top: 4px solid;
+        }
+
+        .insight-card:nth-child(1) {
+            border-top-color: var(--viz-1);
+        }
+        .insight-card:nth-child(2) {
+            border-top-color: var(--viz-2);
+        }
+        .insight-card:nth-child(3) {
+            border-top-color: var(--viz-3);
+        }
+        .insight-card:nth-child(4) {
+            border-top-color: var(--viz-4);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .insight-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--viz-1);
+        }
+
+        .insight-card:nth-child(2) .insight-icon {
+            color: var(--viz-2);
+        }
+        .insight-card:nth-child(3) .insight-icon {
+            color: var(--viz-3);
+        }
+        .insight-card:nth-child(4) .insight-icon {
+            color: var(--viz-4);
+        }
+
+        .insight-card h3 {
+            color: #f1f5f9;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .insight-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* ===== Methodology Section ===== */
+        .methodology-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .methodology-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .methodology-header h2 {
+            font-size: 2rem;
+            color: #f1f5f9;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .methodology-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            color: #f1f5f9;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .step-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* ===== Footer ===== */
+        .main-footer {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1rem;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 1200px) {
+            .viz-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .viz-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-header .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .viz-metrics {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .tech-stack {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .main-header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .viz-card, .insights-panel, .methodology-section {
+                padding: 1.5rem;
+            }
+            
+            .viz-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .viz-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== Animation ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card, .viz-card, .insight-card, .step-card {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <h1><i class="fas fa-chart-network"></i> Crypto Market Analytics</h1>
+        <p class="subtitle">Comprehensive Dashboard Integrating Six Advanced Visualizations for In-Depth Cryptocurrency Market Analysis</p>
+    </header>
+
+    <!-- Dashboard Stats -->
+    <section class="dashboard-stats">
+        <div class="stat-card stat-1">
+            <div class="stat-icon">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Visualizations</h3>
+                <div class="stat-value">6</div>
+                <div class="stat-description">Interactive Analytics Dashboards</div>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-2">
+            <div class="stat-icon">
+                <i class="fas fa-coins"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Cryptocurrencies</h3>
+                <div class="stat-value">150+</div>
+                <div class="stat-description">Assets Analyzed</div>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-3">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Time Period</h3>
+                <div class="stat-value">2013-2025</div>
+                <div class="stat-description">Historical Analysis</div>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-4">
+            <div class="stat-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Data Points</h3>
+                <div class="stat-value">10,000+</div>
+                <div class="stat-description">Market Metrics Analyzed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualization Grid -->
+    <section class="viz-grid">
+        <!-- Market Volume Analysis -->
+        <div class="viz-card">
+            <div class="viz-header">
+                <div class="viz-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3 class="viz-title">Market Volume Analysis</h3>
+            </div>
+            <p class="viz-description">
+                Tracks cryptocurrency trading volume evolution across time. Reveals market trends, liquidity patterns, and shifts in investor interest. Essential for understanding market depth and sentiment.
+            </p>
+            <div class="viz-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Time Period</span>
+                    <span class="metric-value">2013-2025</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Total Volume</span>
+                    <span class="metric-value">$85.2B</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Growth Rate</span>
+                    <span class="metric-value">+312% YoY</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Top 5 Dominance</span>
+                    <span class="metric-value">68%</span>
+                </div>
+            </div>
+            <div class="viz-actions">
+                <a href="Market Volume Analysis.html" class="viz-btn primary">
+                    <i class="fas fa-external-link-alt"></i> Explore Visualization
+                </a>
+                <button class="viz-btn" onclick="showDetails('volume')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Market Capitalization Treemap -->
+        <div class="viz-card">
+            <div class="viz-header">
+                <div class="viz-icon">
+                    <i class="fas fa-sitemap"></i>
+                </div>
+                <h3 class="viz-title">Market Capitalization Treemap</h3>
+            </div>
+            <p class="viz-description">
+                Hierarchical visualization of cryptocurrency market structure. Shows relative market cap sizes with color-coded performance. Identifies market leaders and sector composition.
+            </p>
+            <div class="viz-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Total Market Cap</span>
+                    <span class="metric-value">$2.1T</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Assets Tracked</span>
+                    <span class="metric-value">100+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Bitcoin Dominance</span>
+                    <span class="metric-value">52%</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Hierarchy Levels</span>
+                    <span class="metric-value">3</span>
+                </div>
+            </div>
+            <div class="viz-actions">
+                <a href="Market Capitalization Treemap.html" class="viz-btn primary">
+                    <i class="fas fa-external-link-alt"></i> Explore Visualization
+                </a>
+                <button class="viz-btn" onclick="showDetails('treemap')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Close Ratio Analysis -->
+        <div class="viz-card">
+            <div class="viz-header">
+                <div class="viz-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3 class="viz-title">Close Ratio Analysis</h3>
+            </div>
+            <p class="viz-description">
+                Heatmap analysis of cryptocurrency performance based on close ratios. Identifies volatility patterns, trend strength, and relative performance across different time periods.
+            </p>
+            <div class="viz-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Assets Analyzed</span>
+                    <span class="metric-value">20+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Time Period</span>
+                    <span class="metric-value">2013-2025</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Data Points</span>
+                    <span class="metric-value">240+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Ratio Range</span>
+                    <span class="metric-value">0.8-1.3</span>
+                </div>
+            </div>
+            <div class="viz-actions">
+                <a href="Cryptocurrency Close Ratio Analysis.html" class="viz-btn primary">
+                    <i class="fas fa-external-link-alt"></i> Explore Visualization
+                </a>
+                <button class="viz-btn" onclick="showDetails('close-ratio')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Calculation Overview -->
+        <div class="viz-card">
+            <div class="viz-header">
+                <div class="viz-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="viz-title">Calculation Overview</h3>
+            </div>
+            <p class="viz-description">
+                Comprehensive analytical framework for evaluating digital asset performance through calculated metrics. Includes weighted performance scores, volatility-adjusted returns, and liquidity indices.
+            </p>
+            <div class="viz-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Metrics Calculated</span>
+                    <span class="metric-value">12+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Algorithm Types</span>
+                    <span class="metric-value">4</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Correlation R²</span>
+                    <span class="metric-value">0.61</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Validation Score</span>
+                    <span class="metric-value">94%</span>
+                </div>
+            </div>
+            <div class="viz-actions">
+                <a href="Cryptocurrency Calculation Overview.html" class="viz-btn primary">
+                    <i class="fas fa-external-link-alt"></i> Explore Visualization
+                </a>
+                <button class="viz-btn" onclick="showDetails('calculation')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Market vs Volume Analysis -->
+        <div class="viz-card">
+            <div class="viz-header">
+                <div class="viz-icon">
+                    <i class="fas fa-chart-scatter"></i>
+                </div>
+                <h3 class="viz-title">Market vs Volume Analysis</h3>
+            </div>
+            <p class="viz-description">
+                Scatter plot comparing market capitalization with trading volume. Identifies market efficiency, liquidity patterns, and investment opportunities through quadrant-based analysis.
+            </p>
+            <div class="viz-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Correlation</span>
+                    <span class="metric-value">0.78</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Assets Analyzed</span>
+                    <span class="metric-value">150+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Liquidity Ratio</span>
+                    <span class="metric-value">3.2%</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Quadrants</span>
+                    <span class="metric-value">4</span>
+                </div>
+            </div>
+            <div class="viz-actions">
+                <a href="Market vs Volume Analysis.html" class="viz-btn primary">
+                    <i class="fas fa-external-link-alt"></i> Explore Visualization
+                </a>
+                <button class="viz-btn" onclick="showDetails('market-volume')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Volume Over Time -->
+        <div class="viz-card">
+            <div class="viz-header">
+                <div class="viz-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3 class="viz-title">Volume Over Time</h3>
+            </div>
+            <p class="viz-description">
+                Historical tracking of cryptocurrency volume trends and patterns. Analyzes growth trajectories, seasonal patterns, and market evolution through time-series analysis.
+            </p>
+            <div class="viz-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Cryptocurrencies</span>
+                    <span class="metric-value">15+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Time Period</span>
+                    <span class="metric-value">2013-2025</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Data Points</span>
+                    <span class="metric-value">180+</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Scale</span>
+                    <span class="metric-value">Billions</span>
+                </div>
+            </div>
+            <div class="viz-actions">
+                <a href="Cryptocurrency Volume Over Time.html" class="viz-btn primary">
+                    <i class="fas fa-external-link-alt"></i> Explore Visualization
+                </a>
+                <button class="viz-btn" onclick="showDetails('volume-time')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Panel -->
+    <section class="insights-panel">
+        <div class="insights-header">
+            <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--secondary-color);"></i>
+            <h2>Key Market Insights</h2>
+        </div>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-trend-up"></i>
+                </div>
+                <h3>Exponential Growth Patterns</h3>
+                <p>Trading volume has grown 312% year-over-year, with Bitcoin maintaining 45% dominance. The market shows clear maturation with decreasing concentration in top assets.</p>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Market Efficiency Insights</h3>
+                <p>Strong correlation (0.78) between market cap and volume indicates improving market efficiency. Quadrant analysis reveals emerging opportunities in high-volume, low-cap assets.</p>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Sector Diversification</h3>
+                <p>Market cap distribution shows decreasing Bitcoin dominance (52%) and growing sector diversification across DeFi, NFTs, Gaming, and Layer 2 solutions.</p>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Advanced Analytics Framework</h3>
+                <p>Proprietary calculation methodologies provide weighted performance scores with 94% validation accuracy, enabling data-driven investment decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="methodology-section">
+        <div class="methodology-header">
+            <h2><i class="fas fa-cogs"></i> Analytical Methodology</h2>
+            <p style="color: #cbd5e1; max-width: 800px; margin: 0 auto;">Our comprehensive approach combines multiple analytical techniques for holistic market understanding</p>
+        </div>
+        <div class="methodology-steps">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Data Collection</h3>
+                <p>Aggregating data from multiple exchanges, market feeds, and on-chain analytics spanning 2013-2025</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Metric Calculation</h3>
+                <p>Applying weighted algorithms, normalization techniques, and statistical models to derive insights</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Visualization</h3>
+                <p>Creating interactive Tableau dashboards with multiple visualization types for different analytical perspectives</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Pattern Analysis</h3>
+                <p>Identifying trends, correlations, anomalies, and market signals through comprehensive pattern recognition</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div>
+                <p class="copyright">© 2025 Crypto Market Analytics Dashboard</p>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.5rem;">Comprehensive Cryptocurrency Market Intelligence Platform</p>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-file-alt"></i> Documentation</a>
+                <a href="#"><i class="fas fa-code"></i> API Access</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </div>
+        <div class="tech-stack">
+            <div class="tech-item">
+                <i class="fab fa-html5"></i>
+                <span>HTML5</span>
+            </div>
+            <div class="tech-item">
+                <i class="fab fa-css3-alt"></i>
+                <span>CSS3</span>
+            </div>
+            <div class="tech-item">
+                <i class="fab fa-js"></i>
+                <span>JavaScript</span>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Tableau</span>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-database"></i>
+                <span>Market Data APIs</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to show detailed information about each visualization
+        function showDetails(vizType) {
+            const details = {
+                'volume': {
+                    title: 'Market Volume Analysis',
+                    content: 'This visualization tracks cryptocurrency trading volume evolution across time (2013-2025). It reveals market trends, liquidity patterns, and shifts in investor interest. Essential for understanding market depth, sentiment, and the relative importance of different assets in the crypto ecosystem. Key metrics include total daily volume ($85.2B), growth rates (+312% YoY), and concentration analysis.'
+                },
+                'treemap': {
+                    title: 'Market Capitalization Treemap',
+                    content: 'A hierarchical, space-filling visualization of cryptocurrency market structure. Each rectangle represents a cryptocurrency with area proportional to market capitalization and color indicating performance. This tool enables instant recognition of market leaders, sector composition, and relative asset performance across the entire market.'
+                },
+                'close-ratio': {
+                    title: 'Close Ratio Analysis',
+                    content: 'Heatmap analysis showing cryptocurrency performance based on close ratios (closing price ÷ opening price). This visualization identifies volatility patterns, trend strength, and relative performance across different time periods. Color intensity indicates performance level, helping identify consistent performers and volatile assets.'
+                },
+                'calculation': {
+                    title: 'Calculation Overview',
+                    content: 'Comprehensive analytical framework for evaluating digital asset performance through calculated metrics. Includes weighted performance scores, volatility-adjusted returns, liquidity indices, and momentum indicators. All calculations undergo normalization and standardization for cross-asset comparability.'
+                },
+                'market-volume': {
+                    title: 'Market vs Volume Analysis',
+                    content: 'Scatter plot comparing market capitalization (market size) against trading volume (market activity). This visualization helps identify market leaders, trading anomalies, and liquidity patterns. Quadrant-based analysis categorizes assets into four groups for strategic investment decision-making.'
+                },
+                'volume-time': {
+                    title: 'Volume Over Time',
+                    content: 'Historical tracking of cryptocurrency volume trends and patterns. Analyzes growth trajectories, seasonal patterns, and market evolution through time-series analysis. Shows volume distribution across major cryptocurrencies and identifies periods of market expansion or consolidation.'
+                }
+            };
+            
+            alert(`${details[vizType].title}\n\n${details[vizType].content}`);
+        }
+        
+        // Add interactivity to cards
+        document.querySelectorAll('.viz-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('.viz-btn')) {
+                    const title = this.querySelector('.viz-title').textContent;
+                    const description = this.querySelector('.viz-description').textContent;
+                    alert(`${title}\n\n${description}\n\nClick the "Explore Visualization" button for full analysis.`);
+                }
+            });
+        });
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '1') showDetails('volume');
+            if (e.key === '2') showDetails('treemap');
+            if (e.key === '3') showDetails('close-ratio');
+            if (e.key === '4') showDetails('calculation');
+            if (e.key === '5') showDetails('market-volume');
+            if (e.key === '6') showDetails('volume-time');
+        });
+        
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.viz-card, .stat-card, .insight-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
